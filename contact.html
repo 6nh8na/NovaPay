@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaPay – Contact</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="logo">Nova<span>Pay</span></a>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="advisor.html">Robo-Advisor</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="section">
+    <div class="section-title">Get in Touch</div>
+    <div class="section-sub">Have a question? We're here to help</div>
+
+    <div class="contact-wrap">
+        <div class="contact-info">
+            <h3>Contact Information</h3>
+            <p>Reach out to our support team and we'll get back to you within 24 hours on business days.</p>
+
+            <div class="info-line">📍 King Abdullah Financial District, Riyadh</div>
+            <div class="info-line">📧 support@novapay.sa</div>
+            <div class="info-line">📞 920 000 123</div>
+            <div class="info-line">🕐 Sun – Thu, 9:00 AM – 6:00 PM</div>
+
+            <p style="margin-top: 20px; font-size: 13px; color: #888;">For urgent issues related to transactions or account security, call our 24/7 hotline: <strong>920 000 999</strong></p>
+        </div>
+
+        <form class="contact-form" onsubmit="submitForm(event)">
+            <div class="form-row">
+                <div class="field">
+                    <label>First Name *</label>
+                    <input type="text" id="fname" placeholder="First name" required>
+                </div>
+                <div class="field">
+                    <label>Last Name *</label>
+                    <input type="text" id="lname" placeholder="Last name" required>
+                </div>
+            </div>
+            <div class="field">
+                <label>Email Address *</label>
+                <input type="email" id="email" placeholder="your@email.com" required>
+            </div>
+            <div class="field">
+                <label>Phone Number</label>
+                <input type="tel" id="phone" placeholder="05X XXX XXXX">
+            </div>
+            <div class="field">
+                <label>Subject *</label>
+                <select id="subject" required>
+                    <option value="">Select a topic</option>
+                    <option>Digital Payments Issue</option>
+                    <option>Mobile Banking Support</option>
+                    <option>Robo-Advisor Question</option>
+                    <option>Account & Security</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Message *</label>
+                <textarea id="message" placeholder="Describe your issue or question..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message</button>
+            <div id="success-msg">✓ Your message has been sent. We'll get back to you soon.</div>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-logo">Nova<span>Pay</span></div>
+        <p>&copy; 2024 NovaPay Financial Technologies. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    function submitForm(e) {
+        e.preventDefault();
+
+        var fname = document.getElementById('fname').value.trim();
+        var lname = document.getElementById('lname').value.trim();
+        var email = document.getElementById('email').value.trim();
+        var subject = document.getElementById('subject').value;
+        var message = document.getElementById('message').value.trim();
+
+        if (!fname || !lname || !email || !subject || !message) {
+            alert('Please fill in all required fields.');
+            return;
+        }
+
+        var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            alert('Please enter a valid email address.');
+            return;
+        }
+
+        document.getElementById('success-msg').style.display = 'block';
+        e.target.reset();
+    }
+</script>
+
+</body>
+</html>
